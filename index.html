@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Electricity Billing System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#071b49,#1676c5);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0005;
+}
+
+h1,h2 {
+    text-align: center;
+    color: #073b78;
+}
+
+h3 {
+    color: #1676c5;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #0878d1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #052957;
+}
+
+.statement {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #e9f5ff;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.status {
+    font-weight: bold;
+    color: #0878d1;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: gray;
+    font-size: 12px;
+}
+
+/* FLOWCHART */
+
+.flowchart {
+    margin-top: 35px;
+    padding: 15px;
+    background: #f3f7ff;
+    border-radius: 12px;
+}
+
+.flow {
+    text-align: center;
+    padding: 14px;
+    margin: 8px auto;
+    width: 75%;
+    font-weight: bold;
+    color: white;
+    border-radius: 8px;
+}
+
+.start {
+    background: #16a36a;
+    border-radius: 30px;
+    width: 45%;
+}
+
+.process {
+    background: #1685d4;
+}
+
+.calculation {
+    background: #8054c7;
+}
+
+.payment {
+    background: #e58b19;
+}
+
+.decision {
+    background: #d94b67;
+    width: 65%;
+    transform: rotate(0deg);
+    border-radius: 5px;
+}
+
+.output {
+    background: #008c83;
+}
+
+.end {
+    background: #263b59;
+    border-radius: 30px;
+    width: 45%;
+}
+
+.arrow {
+    text-align: center;
+    color: #263b59;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.branch {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.branch div {
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.branch .yes {
+    color: #16a36a;
+}
+
+.branch .no {
+    color: #d94b67;
+}
+
+@media(max-width:450px) {
+    .flow {
+        width: 90%;
+        font-size: 13px;
+    }
+    .branch {
+        font-size: 11px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+    .container {
+        box-shadow: none;
+    }
+    button {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚡ Electricity Billing System</h1>
+
+<h3>Customer Information</h3>
+
+<label>Customer Name</label>
+<input type="text" id="name" placeholder="Enter customer name">
+
+<label>Customer ID</label>
+<input type="text" id="customerId" placeholder="Enter customer ID">
+
+<label>Location</label>
+<input type="text" id="location" placeholder="Enter location">
+
+<h3>Meter Information</h3>
+
+<label>Previous Meter Reading</label>
+<input type="number" id="previous">
+
+<label>Current Meter Reading</label>
+<input type="number" id="current">
+
+<label>Rate Per Unit (₦)</label>
+<input type="number" id="rate" value="75">
+
+<h3>Payment Information</h3>
+
+<label>Amount Paid (₦)</label>
+<input type="number" id="payment">
+
+<button onclick="generateBill()">GENERATE BILL</button>
+
+<div class="statement" id="statement">
+
+<h2>BILLING STATEMENT</h2>
+<hr>
+
+<p>Customer Name: <span id="rName"></span></p>
+<p>Customer ID: <span id="rId"></span></p>
+<p>Location: <span id="rLocation"></span></p>
+
+<hr>
+
+<p>Previous Reading: <span id="rPrevious"></span></p>
+<p>Current Reading: <span id="rCurrent"></span></p>
+<p>Units Consumed: <span id="rUnits"></span></p>
+<p>Rate Per Unit: ₦<span id="rRate"></span></p>
+
+<hr>
+
+<p>Total Bill: ₦<span id="rTotal"></span></p>
+<p>Amount Paid: ₦<span id="rPaid"></span></p>
+<p>Balance: ₦<span id="rBalance"></span></p>
+
+<p class="status">
+Payment Status: <span id="rStatus"></span>
+</p>
+
+<button onclick="window.print()">PRINT BILL</button>
+
+</div>
+
+<!-- FLOWCHART SECTION -->
+
+<div class="flowchart">
+
+<h2>FLOWCHART OF THE SYSTEM</h2>
+
+<div class="flow start">START</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow process">
+Enter Customer Details
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow process">
+Enter Previous and Current Meter Readings
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow calculation">
+Calculate Units Consumed
+<br>
+(Current - Previous)
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow calculation">
+Calculate Total Electricity Bill
+<br>
+(Units × Rate)
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow payment">
+Enter Amount Paid
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow decision">
+Is Balance Zero?
+</div>
+
+<div class="branch">
+<div class="yes">
+YES ↓
+<br>
+PAID
+</div>
+
+<div class="no">
+NO ↓
+<br>
+UNPAID
+</div>
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow output">
+Generate Billing Statement
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow end">END</div>
+
+</div>
+
+<div class="footer">
+Electricity Billing Management System
+</div>
+
+</div>
+
+<script>
+
+function generateBill() {
+
+let name = document.getElementById("name").value.trim();
+let id = document.getElementById("customerId").value.trim();
+let location = document.getElementById("location").value.trim();
+
+let oldValue = document.getElementById("previous").value;
+let newValue = document.getElementById("current").value;
+let rateValue = document.getElementById("rate").value;
+let paymentValue = document.getElementById("payment").value;
+
+if (!name || !id || !location ||
+oldValue === "" || newValue === "" ||
+rateValue === "" || paymentValue === "") {
+alert("Please fill in all fields.");
+return;
+}
+
+let previous = Number(oldValue);
+let current = Number(newValue);
+let rate = Number(rateValue);
+let payment = Number(paymentValue);
+
+if (!Number.isFinite(previous) ||
+!Number.isFinite(current) ||
+!Number.isFinite(rate) ||
+!Number.isFinite(payment) ||
+previous < 0 || current < previous ||
+rate < 0 || payment < 0) {
+alert("Please enter valid values.");
+return;
+}
+
+let units = current - previous;
+let total = units * rate;
+let balance = Math.max(0, total - payment);
+
+document.getElementById("rName").textContent = name;
+document.getElementById("rId").textContent = id;
+document.getElementById("rLocation").textContent = location;
+
+document.getElementById("rPrevious").textContent = previous;
+document.getElementById("rCurrent").textContent = current;
+document.getElementById("rUnits").textContent = units;
+document.getElementById("rRate").textContent = rate;
+
+document.getElementById("rTotal").textContent = total.toLocaleString();
+document.getElementById("rPaid").textContent = payment.toLocaleString();
+document.getElementById("rBalance").textContent = balance.toLocaleString();
+
+document.getElementById("rStatus").textContent =
+balance === 0 ? "PAID" : "UNPAID";
+
+document.getElementById("statement").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
